@@ -405,8 +405,9 @@
     - gnome-calculator
     - gnome-disk-utility
     - gnome-system-monitor
-    - lightdm
-    - lightdm-slick-greeter
+    - xorg-xwayland
+    - sddm
+    - x64-sddm-theme
     - gnome-keyring
     - gnome-terminal
     - kitty
@@ -422,8 +423,8 @@
     - xfce4-goodies
     - labwc
     - xorg-xwayland
-    - lightdm
-    - lightdm-slick-greeter
+    - sddm
+    - x64-sddm-theme
     - thunar
     - file-roller
     - ristretto

@@ -147,5 +147,45 @@ EOF
     fi
 fi
 
+# If Cinnamon was selected, pre-select Cinnamon (Wayland) for the created user in SDDM
+if pacman -Qq x64-cinnamon-settings >/dev/null 2>&1; then
+    echo ":: [X64 LIOS] Finalizing Cinnamon Wayland SDDM default session for user ${user}..."
+    mkdir -p /var/lib/sddm
+    if [ -f /usr/share/wayland-sessions/cinnamon-wayland.desktop ]; then
+        cin_session="/usr/share/wayland-sessions/cinnamon-wayland.desktop"
+    else
+        cin_session="/usr/share/xsessions/cinnamon.desktop"
+    fi
+    cat << EOF > /var/lib/sddm/state.conf
+[Last]
+User=${user}
+Session=${cin_session}
+EOF
+    if [ -f /usr/share/wayland-sessions/labwc.desktop ] && ! grep -q "^NoDisplay=true" /usr/share/wayland-sessions/labwc.desktop 2>/dev/null; then
+        sed -i '/^NoDisplay=/d' /usr/share/wayland-sessions/labwc.desktop 2>/dev/null || true
+        echo "NoDisplay=true" >> /usr/share/wayland-sessions/labwc.desktop
+    fi
+fi
+
+# If Xfce4 was selected, pre-select Xfce Session (Wayland) for the created user in SDDM
+if pacman -Qq x64-xfce4-settings >/dev/null 2>&1; then
+    echo ":: [X64 LIOS] Finalizing Xfce4 Wayland SDDM default session for user ${user}..."
+    mkdir -p /var/lib/sddm
+    if [ -f /usr/share/wayland-sessions/xfce-wayland.desktop ]; then
+        xfce_session="/usr/share/wayland-sessions/xfce-wayland.desktop"
+    else
+        xfce_session="/usr/share/xsessions/xfce.desktop"
+    fi
+    cat << EOF > /var/lib/sddm/state.conf
+[Last]
+User=${user}
+Session=${xfce_session}
+EOF
+    if [ -f /usr/share/wayland-sessions/labwc.desktop ] && ! grep -q "^NoDisplay=true" /usr/share/wayland-sessions/labwc.desktop 2>/dev/null; then
+        sed -i '/^NoDisplay=/d' /usr/share/wayland-sessions/labwc.desktop 2>/dev/null || true
+        echo "NoDisplay=true" >> /usr/share/wayland-sessions/labwc.desktop
+    fi
+fi
+
 
 

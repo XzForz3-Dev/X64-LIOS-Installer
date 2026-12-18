@@ -18,15 +18,15 @@ echo ":: [X64 LIOS] Configuring Display Manager..."
 rm -f /etc/systemd/system/display-manager.service
 
 # Priority hierarchy based on installed desktop stacks:
-# 1. SDDM (KDE Plasma 6, Hyprland, Niri, Omarchy, Windows 11 26H2)
+# 1. SDDM Wayland (KDE Plasma 6, Hyprland, Niri, Omarchy, Windows 11 26H2, Cinnamon, Xfce4)
 # 2. GDM (GNOME)
 # 3. COSMIC Greeter (COSMIC Desktop)
-# 4. LightDM (Xfce4, Cinnamon)
+# 4. LightDM (Legacy fallback)
 # 5. Ly (Console/minimal TTY2 greeter)
 # 6. Greetd (Generic Wayland greeter)
 
 if is_installed "sddm"; then
-    echo ":: [X64 LIOS] Enabling SDDM display manager..."
+    echo ":: [X64 LIOS] Enabling SDDM Wayland display manager..."
     ln -sf /usr/lib/systemd/system/sddm.service /etc/systemd/system/display-manager.service
     mkdir -p /etc/sddm.conf.d
     cat << 'EOF' > /etc/sddm.conf.d/10-theme.conf
@@ -34,7 +34,12 @@ if is_installed "sddm"; then
 Current=x64-lios
 
 [General]
-GreeterEnvironment=QML_XHR_ALLOW_FILE_READ=1
+DisplayServer=wayland
+GreeterEnvironment=QML_XHR_ALLOW_FILE_READ=1,QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+
+[Wayland]
+CompositorCommand=/usr/bin/x64-sddm-wayland
+EnableHiDPI=true
 EOF
 elif is_installed "gdm"; then
     echo ":: [X64 LIOS] Enabling GDM display manager..."
